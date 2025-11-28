@@ -1,0 +1,26 @@
+﻿@model DKowBeFit.Models.SessionInfo
+
+<h1>Exercise Details</h1>
+
+<div class="mb-2">
+    <strong>Exercise:</strong> @Model.Exercise?.Name
+</div>
+
+<div class="mb-2">
+    <strong>Session:</strong> @Model.Session?.StartTime
+</div>
+
+<div class="mb-2">
+    <strong>Weight:</strong> @Model.Weight
+</div>
+
+<div class="mb-2">
+    <strong>Series:</strong> @Model.SeriesNum
+</div>
+
+<div class="mb-2">
+    <strong>Repeats:</strong> @Model.Repeats
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back</a>

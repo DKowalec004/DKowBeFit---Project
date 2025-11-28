@@ -1,0 +1,41 @@
+﻿@model DKowBeFit.Models.SessionInfo
+
+<h1>Edit Exercise Entry</h1>
+
+<form asp-action="Edit">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group mb-3">
+        <label asp-for="ExerciseId"></label>
+        <select asp-for="ExerciseId" class="form-control"
+                asp-items="ViewBag.ExerciseId"></select>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="SessionId"></label>
+        <select asp-for="SessionId" class="form-control"
+                asp-items="ViewBag.SessionId"></select>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Weight"></label>
+        <input asp-for="Weight" class="form-control" />
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="SeriesNum"></label>
+        <input asp-for="SeriesNum" class="form-control" />
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Repeats"></label>
+        <input asp-for="Repeats" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-warning">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

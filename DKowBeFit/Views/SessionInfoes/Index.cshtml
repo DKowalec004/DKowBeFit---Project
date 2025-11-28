@@ -1,0 +1,37 @@
+﻿@model IEnumerable<DKowBeFit.Models.SessionInfo>
+
+<h1>Session Exercise Details</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add Exercise</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Exercise</th>
+            <th>Session</th>
+            <th>Weight</th>
+            <th>Series</th>
+            <th>Repeats</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.Exercise?.Name</td>
+                <td>@s.Session?.StartTime</td>
+                <td>@s.Weight</td>
+                <td>@s.SeriesNum</td>
+                <td>@s.Repeats</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@s.Id" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@s.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@s.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

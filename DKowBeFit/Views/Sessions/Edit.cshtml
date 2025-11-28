@@ -1,0 +1,30 @@
+﻿@model DKowBeFit.Models.Session
+
+<h1>Edit Session</h1>
+
+<form asp-controller="Sessions" asp-action="Edit" asp-route-id="@Model.Id" method="post">
+    <div class="mb-3">
+        <label asp-for="StartTime">Start Time</label>
+        <input asp-for="StartTime"
+               class="form-control"
+               type="datetime-local"
+               value="@Model.StartTime.ToString("yyyy-MM-ddTHH:mm")" />
+        <span asp-validation-for="StartTime" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="EndTime">End Time</label>
+        <input asp-for="EndTime"
+               class="form-control"
+               type="datetime-local"
+               value="@Model.EndTime.ToString("yyyy-MM-ddTHH:mm")" />
+        <span asp-validation-for="EndTime" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-controller="Sessions" asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

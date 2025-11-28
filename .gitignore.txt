@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.db
+*.jfm
+*.cache
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+node_modules/
+wwwroot/lib/
+Properties/launchSettings.json

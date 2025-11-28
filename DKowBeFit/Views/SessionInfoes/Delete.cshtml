@@ -1,0 +1,27 @@
+﻿@model DKowBeFit.Models.SessionInfo
+
+<h1>Delete Exercise Entry</h1>
+
+<h3>Are you sure you want to delete this item?</h3>
+
+<div class="mb-3">
+    <strong>Exercise:</strong> @Model.Exercise?.Name
+</div>
+<div class="mb-3">
+    <strong>Session:</strong> @Model.Session?.StartTime
+</div>
+<div class="mb-3">
+    <strong>Weight:</strong> @Model.Weight
+</div>
+<div class="mb-3">
+    <strong>Series:</strong> @Model.SeriesNum
+</div>
+<div class="mb-3">
+    <strong>Repeats:</strong> @Model.Repeats
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

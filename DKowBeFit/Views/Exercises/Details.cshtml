@@ -1,0 +1,10 @@
+﻿@model DKowBeFit.Models.Exercise
+
+<h1>Exercise Details</h1>
+
+<div>
+    <h4>@Model.Name</h4>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

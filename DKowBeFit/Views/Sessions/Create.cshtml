@@ -1,0 +1,22 @@
+﻿@model DKowBeFit.Models.Session
+
+<h1>Create Training Session</h1>
+
+<form asp-action="Create">
+    <div class="form-group mb-3">
+        <label asp-for="StartTime"></label>
+        <input asp-for="StartTime" class="form-control" type="datetime-local" />
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="EndTime"></label>
+        <input asp-for="EndTime" class="form-control" type="datetime-local" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
