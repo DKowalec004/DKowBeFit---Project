@@ -2,6 +2,7 @@
 using System.Linq;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using DKowBeFit.Data;
 using System.Security.Claims;
 
@@ -27,7 +28,10 @@ namespace DKowBeFit.Controllers
 
             var stats = _context.SessionInfo
                 .Where(si => si.CreatedById == userId)
-                .Where(si => si.Session.StartTime >= fourWeeks)
+                .Include(si => si.Session)
+                .Include(si => si.Exercise)
+                .Where(si => si.Session != null && si.Session.StartTime >= fourWeeks)
+                .Where(si => si.Exercise != null)
                 .GroupBy(si => si.Exercise.Name)
                 .Select(g => new
                 {
